@@ -214,6 +214,47 @@
                             </a>
                         </li>
                         <li class="sidebar-item">
+                <a
+                  class="sidebar-link has-arrow waves-effect waves-dark"
+                  href="javascript:void(0)"
+                  aria-expanded="false"
+                  ><i class="mdi mdi-move-resize-variant"></i
+                  ><span class="hide-menu">Reports </span></a
+                >
+                <ul aria-expanded="false" class="collapse first-level">
+                  <li class="sidebar-item">
+                    <a href="index2.html" class="sidebar-link"
+                      ><i class="mdi mdi-view-dashboard"></i
+                      ><span class="hide-menu"> Dashboard-2 </span></a
+                    >
+                  </li>
+                  <li class="sidebar-item">
+                    <a href="pages-gallery.html" class="sidebar-link"
+                      ><i class="mdi mdi-multiplication-box"></i
+                      ><span class="hide-menu"> Gallery </span></a
+                    >
+                  </li>
+                  <li class="sidebar-item">
+                    <a href="pages-calendar.html" class="sidebar-link"
+                      ><i class="mdi mdi-calendar-check"></i
+                      ><span class="hide-menu"> Calendar </span></a
+                    >
+                  </li>
+                  <li  class="sidebar-item">
+                    <a href="pages-invoice.html" class="sidebar-link"
+                      ><i class="mdi mdi-bulletin-board"></i
+                      ><span class="hide-menu"> Service </span></a
+                    >
+                  </li>
+<li class="sidebar-item" >
+    <a href="{{ route('service-schedule-report') }}" class="sidebar-link" >
+        <i class="mdi mdi-message-outline" ></i>
+        <span class="hide-menu" > Service Schedule Reports</span>
+    </a>
+</li>
+                </ul>
+              </li>
+                        <li class="sidebar-item">
                             <a class="sidebar-link waves-effect waves-dark sidebar-link" href="index.html"
                                 aria-expanded="false">
                                 <i class="mdi mdi-image-multiple"></i><span class="hide-menu">Swiper Slider</span>
@@ -238,6 +279,8 @@
                 @yield('Service')
             @elseif ($title == 'Schedules')
                 @yield('schedules')
+            @elseif ($title == 'Laporan Service Schedule')
+                @yield('Laporan Service Schedule')
             @stack('scripts')
             @endif
 
