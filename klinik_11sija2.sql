@@ -1,9 +1,9 @@
-    -- phpMyAdmin SQL Dump
+-- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Waktu pembuatan: 20 Okt 2025 pada 05.04
+-- Waktu pembuatan: 17 Nov 2025 pada 02.51
 -- Versi server: 10.4.32-MariaDB
 -- Versi PHP: 8.2.12
 
@@ -68,6 +68,35 @@ CREATE TABLE `abouts` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `beli_obat`
+--
+
+CREATE TABLE `beli_obat` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `tgl_beli` date DEFAULT NULL,
+  `no_invoice` varchar(30) DEFAULT NULL,
+  `id_distributor` bigint(20) UNSIGNED DEFAULT NULL,
+  `total_bayar` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `bentuk_obat`
+--
+
+CREATE TABLE `bentuk_obat` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `bentuk_obat` varchar(50) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -140,13 +169,31 @@ CREATE TABLE `contacts` (
 -- --------------------------------------------------------
 
 --
+-- Struktur dari tabel `detail_beli_obat`
+--
+
+CREATE TABLE `detail_beli_obat` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `id_beli` bigint(20) UNSIGNED DEFAULT NULL,
+  `id_obat` bigint(20) UNSIGNED DEFAULT NULL,
+  `harga_beli` int(11) DEFAULT NULL,
+  `margin_jual` smallint(6) DEFAULT NULL,
+  `jumlah_beli` int(11) DEFAULT NULL,
+  `subtotal` int(11) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Struktur dari tabel `detail_service_schedules`
 --
 
 CREATE TABLE `detail_service_schedules` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `id_service_schedules` bigint(20) UNSIGNED NOT NULL,
-  `nama_hari` enum('senin','selasa','rabu','kamis','jumat') NOT NULL,
+  `nama_hari` enum('senin','selasa','rabu','kamis','jumat','sabtu','minggu') NOT NULL,
   `waktu_mulai` time NOT NULL,
   `waktu_selesai` time NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -164,13 +211,35 @@ INSERT INTO `detail_service_schedules` (`id`, `id_service_schedules`, `nama_hari
 (6, 7, 'selasa', '14:11:00', '18:17:00', '2025-09-15 00:11:21', '2025-09-15 00:11:21'),
 (10, 10, 'selasa', '12:43:00', '15:45:00', '2025-10-12 19:39:48', '2025-10-12 19:39:48'),
 (12, 13, 'selasa', '19:08:00', '14:05:00', '2025-10-13 00:01:57', '2025-10-13 00:01:57'),
-(18, 2, 'rabu', '08:54:00', '14:02:00', '2025-10-19 19:04:44', '2025-10-19 19:04:44'),
-(19, 2, 'selasa', '15:42:00', '16:42:00', '2025-10-19 19:04:44', '2025-10-19 19:04:44'),
-(20, 2, 'jumat', '09:05:00', '09:06:00', '2025-10-19 19:04:44', '2025-10-19 19:04:44'),
 (21, 3, 'rabu', '07:38:00', '13:19:00', '2025-10-19 19:41:32', '2025-10-19 19:41:32'),
 (24, 12, 'senin', '10:51:00', '13:53:00', '2025-10-19 20:02:22', '2025-10-19 20:02:22'),
 (25, 14, 'selasa', '09:46:00', '09:48:00', '2025-10-19 20:02:56', '2025-10-19 20:02:56'),
-(26, 14, 'selasa', '10:03:00', '12:06:00', '2025-10-19 20:02:56', '2025-10-19 20:02:56');
+(26, 14, 'selasa', '10:03:00', '12:06:00', '2025-10-19 20:02:56', '2025-10-19 20:02:56'),
+(31, 2, 'rabu', '08:54:00', '14:02:00', '2025-10-19 20:13:00', '2025-10-19 20:13:00'),
+(32, 2, 'selasa', '15:42:00', '16:42:00', '2025-10-19 20:13:00', '2025-10-19 20:13:00'),
+(33, 2, 'jumat', '09:05:00', '09:06:00', '2025-10-19 20:13:00', '2025-10-19 20:13:00'),
+(34, 2, 'minggu', '10:12:00', '12:13:00', '2025-10-19 20:13:00', '2025-10-19 20:13:00'),
+(35, 17, 'rabu', '15:14:00', '19:12:00', '2025-10-19 20:13:23', '2025-10-19 20:13:23'),
+(36, 17, 'minggu', '10:15:00', '14:13:00', '2025-10-19 20:13:23', '2025-10-19 20:13:23'),
+(38, 2, 'jumat', '16:24:00', '17:25:00', '2025-10-19 23:20:32', '2025-10-19 23:20:32'),
+(39, 16, 'rabu', '13:30:00', '18:32:00', '2025-10-19 23:28:52', '2025-10-19 23:28:52'),
+(40, 15, 'selasa', '14:30:00', '17:33:00', '2025-10-19 23:29:11', '2025-10-19 23:29:11'),
+(41, 19, 'rabu', '17:32:00', '19:35:00', '2025-11-10 00:29:38', '2025-11-10 00:29:38');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `distributor`
+--
+
+CREATE TABLE `distributor` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `nama_distributor` varchar(255) DEFAULT NULL,
+  `no_telpon` varchar(255) DEFAULT NULL,
+  `alamat` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -206,7 +275,8 @@ INSERT INTO `doctors` (`id`, `nama_dokter`, `gelar_depan`, `gelar_belakang`, `sp
 (22, 'dfasd', 'fdsa', 'fdsaf', 'fdsaf', 'L', 'fdsafd', '234332', 'I', 'dokter/hVQwp1zX7BuYTLouDeyY6IOHEy1thGXu6w8NWXer.jpg', 1, '2025-09-15 00:15:23', '2025-09-15 00:15:23'),
 (47, 'fdsafdsfdsfd', 'sfdsafdsfdsafds', 'afdsfdsfsdfds', 'fsdfdsfsdfd', 'P', 'dsfsdfdsafsd', '334324343', 'L', 'dokter/YOI7HsaFnlZ2jMrs7rK13fcMVEeLld6qWc0muoJY.jpg', 1, '2025-09-15 00:37:17', '2025-09-15 00:37:17'),
 (48, 'mamat racing mancing', 'kuda nil', 'nihil', 'mancing', 'P', 'jl akhirat', '0090909090909', 'L', 'dokter/MuoLdAwaECxtbRam00LOEeM8PIarLI7gY7z4l3on.jpg', 1, '2025-09-15 00:38:18', '2025-09-15 00:38:18'),
-(49, 'udin bengkel', 'jawa', 'jawa', 'jawa', 'L', 'jawa', '0090', 'L', 'dokter/0gakm85lRuClPAxzSiu5A4kiiNuH6ZtN6HMl3kGT.png', 1, '2025-09-15 00:54:10', '2025-09-15 00:54:10');
+(49, 'udin bengkel', 'jawa', 'jawa', 'jawa', 'L', 'jawa', '0090', 'L', 'dokter/0gakm85lRuClPAxzSiu5A4kiiNuH6ZtN6HMl3kGT.png', 1, '2025-09-15 00:54:10', '2025-09-15 00:54:10'),
+(50, 'cina', 'rt', 'rw', 'is', 'L', 'm', '345', 'I', 'dokter/RAEyR3FE7TxiXgdY4ALeNbQkZiWFpgU2MqPjkIRb.jpg', 1, '2025-11-10 00:29:07', '2025-11-10 00:29:07');
 
 -- --------------------------------------------------------
 
@@ -223,6 +293,19 @@ CREATE TABLE `failed_jobs` (
   `exception` longtext NOT NULL,
   `failed_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `golongan_obat`
+--
+
+CREATE TABLE `golongan_obat` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `golongan_obat` varchar(50) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -320,6 +403,27 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Struktur dari tabel `obat`
+--
+
+CREATE TABLE `obat` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `nama_obat` varchar(150) DEFAULT NULL,
+  `komposisi` text DEFAULT NULL,
+  `id_bentuk_obat` bigint(20) UNSIGNED DEFAULT NULL,
+  `id_satuan_obat` bigint(20) UNSIGNED DEFAULT NULL,
+  `id_golongan_obat` bigint(20) UNSIGNED DEFAULT NULL,
+  `id_produsen` bigint(20) UNSIGNED DEFAULT NULL,
+  `tgl_kadaluwarsa` date DEFAULT NULL,
+  `harga_jual` int(11) DEFAULT NULL,
+  `stok` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Struktur dari tabel `password_reset_tokens`
 --
 
@@ -328,6 +432,32 @@ CREATE TABLE `password_reset_tokens` (
   `token` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `produsen`
+--
+
+CREATE TABLE `produsen` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `produsen` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `satuan_obat`
+--
+
+CREATE TABLE `satuan_obat` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `satuan_obat` varchar(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -412,7 +542,10 @@ INSERT INTO `service_schedules` (`id`, `id_layanan`, `id_dokter`, `nama_layanan`
 (12, 16, 20, 'jjkk', 'service_schedules/eSemOdpdkdxRqL2HH0WoePe8wGjJQGGn5O5EFJ96.jpg', 'service_schedules/MAzZAH1YmgKFCJCTlJQDUHcbP2utEKSIMC19YaAd.jpg', NULL, NULL, NULL, 90000, '2025-10-12 20:48:18', '2025-10-19 20:02:22'),
 (13, 3, 17, 'lana', 'service_schedules/1izXcVUfQt1Dt6sBMi0SUZa5EcgjGCChtFnPhYGU.jpg', 'service_schedules/iWHFlIQeVdo0tJ36p3p6jXqEf7gFobadIz6jHcA8.jpg', NULL, NULL, NULL, 10000, '2025-10-13 00:01:57', '2025-10-13 00:01:57'),
 (14, 3, 17, 'layana', 'service_schedules/vg7g5ScwYQ1fPEu8MydhSU0s3OQ1ZI6kSrZdI141.png', 'service_schedules/ap4Rr4ayG6WKYUOWSXZOiui0xITPtLuzW6mcbKxH.jpg', 'service_schedules/jtsGTLwNWqBoVpWu6o9QCFsfUy3XswN0UF84qXAt.jpg', NULL, NULL, 9000, '2025-10-19 19:42:44', '2025-10-19 20:02:56'),
-(15, 3, 17, 'layana', 'service_schedules/NSnsm9lTC1HRGD7PPN9aCeKOkG504ZeTDl9UvIGV.jpg', 'service_schedules/aeBpiDs1mFhBNd4cb8OiAXSuGijxH7Q60tqsPWzi.jpg', NULL, NULL, NULL, 9000, '2025-10-19 20:03:26', '2025-10-19 20:03:26');
+(15, 3, 17, 'layana', 'service_schedules/NSnsm9lTC1HRGD7PPN9aCeKOkG504ZeTDl9UvIGV.jpg', 'service_schedules/aeBpiDs1mFhBNd4cb8OiAXSuGijxH7Q60tqsPWzi.jpg', NULL, NULL, NULL, 9000, '2025-10-19 20:03:26', '2025-10-19 20:03:26'),
+(16, 3, 17, 'layana', 'service_schedules/lOShzTbLwIoxNtFknyOP9ILtVFNZhJXUk6DkQCuC.jpg', 'service_schedules/LZICm7K9hM5yrMD2UpBnItpBzbIuxVV1mbRcOoec.jpg', NULL, NULL, NULL, 9000, '2025-10-19 20:08:58', '2025-10-19 20:08:58'),
+(17, 3, 17, 'layana', 'service_schedules/eAM6dXx5PlUYrp3NBQ7kM1EoMIuGr69oM0zjesWm.jpg', NULL, NULL, NULL, NULL, 9000, '2025-10-19 20:09:32', '2025-10-19 20:09:32'),
+(19, 19, 50, 'layana 1', 'service_schedules/2z566lAzaga9pbBjj3CioYXm7M1lvsIBneNZuuNC.jpg', NULL, NULL, NULL, NULL, 1000, '2025-11-10 00:29:38', '2025-11-10 00:29:38');
 
 -- --------------------------------------------------------
 
@@ -434,7 +567,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('y1VYk73Bw9YvsdwHrVH9eNJ4mkjwmGE083BvG987', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoibjE4UlMwRnphdk1sVHpZTkRNTEF0REt1RFNLY3BPalBYcUhISFpVcSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzg6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9zY2hlZHVsZXMvY3JlYXRlIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1760929407);
+('F3YZu1HTdX6r3WVo565CghjlTKE6rShcPlUOswdQ', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiSldMQm4yRmlLaVhFQnoybVgzdDNBTW81dGRQNEE0RDlKNlF6SncxdCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NTc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9sYXBvcmFuL3NlcnZpY2Vfc2NoZWR1bGUvcHJldmlldy01MCI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1762762330);
 
 -- --------------------------------------------------------
 
@@ -495,6 +628,19 @@ ALTER TABLE `abouts`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indeks untuk tabel `beli_obat`
+--
+ALTER TABLE `beli_obat`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_distributor` (`id_distributor`);
+
+--
+-- Indeks untuk tabel `bentuk_obat`
+--
+ALTER TABLE `bentuk_obat`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indeks untuk tabel `cache`
 --
 ALTER TABLE `cache`
@@ -522,11 +668,25 @@ ALTER TABLE `contacts`
   ADD UNIQUE KEY `contacts_email_unique` (`email`);
 
 --
+-- Indeks untuk tabel `detail_beli_obat`
+--
+ALTER TABLE `detail_beli_obat`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_beli` (`id_beli`),
+  ADD KEY `id_obat` (`id_obat`);
+
+--
 -- Indeks untuk tabel `detail_service_schedules`
 --
 ALTER TABLE `detail_service_schedules`
   ADD PRIMARY KEY (`id`),
   ADD KEY `detail_service_schedules_id_service_schedules_foreign` (`id_service_schedules`);
+
+--
+-- Indeks untuk tabel `distributor`
+--
+ALTER TABLE `distributor`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indeks untuk tabel `doctors`
@@ -540,6 +700,12 @@ ALTER TABLE `doctors`
 ALTER TABLE `failed_jobs`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
+
+--
+-- Indeks untuk tabel `golongan_obat`
+--
+ALTER TABLE `golongan_obat`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indeks untuk tabel `hero`
@@ -567,10 +733,32 @@ ALTER TABLE `migrations`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indeks untuk tabel `obat`
+--
+ALTER TABLE `obat`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `id_bentuk_obat` (`id_bentuk_obat`),
+  ADD KEY `id_satuan_obat` (`id_satuan_obat`),
+  ADD KEY `id_golongan_obat` (`id_golongan_obat`),
+  ADD KEY `id_produsen` (`id_produsen`);
+
+--
 -- Indeks untuk tabel `password_reset_tokens`
 --
 ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
+
+--
+-- Indeks untuk tabel `produsen`
+--
+ALTER TABLE `produsen`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indeks untuk tabel `satuan_obat`
+--
+ALTER TABLE `satuan_obat`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indeks untuk tabel `service`
@@ -634,6 +822,18 @@ ALTER TABLE `abouts`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT untuk tabel `beli_obat`
+--
+ALTER TABLE `beli_obat`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT untuk tabel `bentuk_obat`
+--
+ALTER TABLE `bentuk_obat`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT untuk tabel `clients`
 --
 ALTER TABLE `clients`
@@ -646,21 +846,39 @@ ALTER TABLE `contacts`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT untuk tabel `detail_beli_obat`
+--
+ALTER TABLE `detail_beli_obat`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT untuk tabel `detail_service_schedules`
 --
 ALTER TABLE `detail_service_schedules`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
+
+--
+-- AUTO_INCREMENT untuk tabel `distributor`
+--
+ALTER TABLE `distributor`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT untuk tabel `doctors`
 --
 ALTER TABLE `doctors`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT untuk tabel `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT untuk tabel `golongan_obat`
+--
+ALTER TABLE `golongan_obat`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
@@ -682,6 +900,24 @@ ALTER TABLE `migrations`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
+-- AUTO_INCREMENT untuk tabel `obat`
+--
+ALTER TABLE `obat`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT untuk tabel `produsen`
+--
+ALTER TABLE `produsen`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT untuk tabel `satuan_obat`
+--
+ALTER TABLE `satuan_obat`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT untuk tabel `service`
 --
 ALTER TABLE `service`
@@ -697,7 +933,7 @@ ALTER TABLE `services`
 -- AUTO_INCREMENT untuk tabel `service_schedules`
 --
 ALTER TABLE `service_schedules`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT untuk tabel `swiper_slide`
@@ -722,10 +958,32 @@ ALTER TABLE `users`
 --
 
 --
+-- Ketidakleluasaan untuk tabel `beli_obat`
+--
+ALTER TABLE `beli_obat`
+  ADD CONSTRAINT `beli_obat_ibfk_1` FOREIGN KEY (`id_distributor`) REFERENCES `distributor` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Ketidakleluasaan untuk tabel `detail_beli_obat`
+--
+ALTER TABLE `detail_beli_obat`
+  ADD CONSTRAINT `detail_beli_obat_ibfk_1` FOREIGN KEY (`id_beli`) REFERENCES `beli_obat` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `detail_beli_obat_ibfk_2` FOREIGN KEY (`id_obat`) REFERENCES `obat` (`id`) ON UPDATE CASCADE;
+
+--
 -- Ketidakleluasaan untuk tabel `detail_service_schedules`
 --
 ALTER TABLE `detail_service_schedules`
   ADD CONSTRAINT `detail_service_schedules_id_service_schedules_foreign` FOREIGN KEY (`id_service_schedules`) REFERENCES `service_schedules` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Ketidakleluasaan untuk tabel `obat`
+--
+ALTER TABLE `obat`
+  ADD CONSTRAINT `obat_ibfk_1` FOREIGN KEY (`id_bentuk_obat`) REFERENCES `bentuk_obat` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `obat_ibfk_2` FOREIGN KEY (`id_satuan_obat`) REFERENCES `satuan_obat` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `obat_ibfk_3` FOREIGN KEY (`id_golongan_obat`) REFERENCES `golongan_obat` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  ADD CONSTRAINT `obat_ibfk_4` FOREIGN KEY (`id_produsen`) REFERENCES `produsen` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
 -- Ketidakleluasaan untuk tabel `service_schedules`
