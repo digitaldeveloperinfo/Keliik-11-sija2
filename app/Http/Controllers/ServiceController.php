@@ -62,6 +62,13 @@ class ServiceController extends Controller
         return redirect()->route('service.index')->with('success', 'Data berhasil diupdate');
     }
 
+    public function show(Service $service)
+    {
+        // If you need to show individual service details, implement here
+        // For now, redirect to index
+        return redirect()->route('service.index');
+    }
+
     public function destroy(Service $service)
     {
         $service->delete();

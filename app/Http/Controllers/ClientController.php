@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Hash;
 
 class ClientController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
         return view('client.index', [
@@ -17,13 +20,19 @@ class ClientController extends Controller
         ]);
     }
 
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
         return view('client.create', [
-            'title' => 'Client'
+            'title' => 'Tambah Client'
         ]);
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
         $request->validate([
@@ -50,20 +59,47 @@ class ClientController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('client.index')->with('success', 'Data client berhasil ditambahkan');
+        return redirect()->route('client.index')
+            ->with('success', 'Data client berhasil ditambahkan');
     }
 
-    public function edit(string $id)
+    /**
+     * Display the specified resource.
+     */
+    public function show()
     {
-        $data = Client::findOrFail($id);
-        return view('client.edit', [
-            'title' => 'Client',
+        $data = auth()->guard('client')->user();
+        
+        // Set default foto jika kosong
+        if (!$data->foto || $data->foto === '') {
+            $data->foto = 'client_img/default.jpg';
+        }
+        
+        return view('client.profile', [
+            'title' => 'Profile',
             'data' => $data
         ]);
     }
 
-    public function update(Request $request, string $id)
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit()
     {
+        $data = auth()->guard('client')->user();
+        return view('client.edit', [
+            'title' => 'Edit Client',
+            'data' => $data
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request)
+    {
+        $client = auth()->guard('client')->user();
+
         $request->validate([
             'nama_lengkap' => 'required|string|max:50',
             'no_hp' => 'required|string|max:15',
@@ -71,14 +107,22 @@ class ClientController extends Controller
             'jk' => 'required|in:L,P',
             'tgl_lahir' => 'required|date',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'email' => 'required|email',
+            'email' => 'required|email|unique:clients,email,' . $client->id,
             'password' => 'nullable|string|min:6'
+        ], [
+            'nama_lengkap.required' => 'Nama lengkap harus diisi',
+            'no_hp.required' => 'Nomor HP harus diisi',
+            'alamat.required' => 'Alamat harus diisi',
+            'jk.required' => 'Jenis kelamin harus diisi',
+            'tgl_lahir.required' => 'Tanggal lahir harus diisi',
+            'email.required' => 'Email harus diisi',
+            'email.email' => 'Format email tidak valid',
+            'email.unique' => 'Email sudah terdaftar',
         ]);
 
-        $client = Client::findOrFail($id);
-
         if ($request->hasFile('foto')) {
-            if ($client->foto && Storage::disk('public')->exists($client->foto)) {
+            // Hapus foto lama jika bukan default
+            if ($client->foto && $client->foto !== 'client_img/default.jpg' && Storage::disk('public')->exists($client->foto)) {
                 Storage::disk('public')->delete($client->foto);
             }
             $path = $request->file('foto')->store('client_img', 'public');
@@ -92,15 +136,19 @@ class ClientController extends Controller
         $client->tgl_lahir = $request->tgl_lahir;
         $client->email = $request->email;
 
-        if ($request->password) {
+        if ($request->filled('password')) {
             $client->password = Hash::make($request->password);
         }
 
         $client->save();
 
-        return redirect()->route('client.index')->with('success', 'Data client berhasil diupdate');
+        return redirect()->route('client.profile')
+            ->with('success', 'Profile berhasil diupdate');
     }
 
+    /**
+     * Remove the specified resource from storage.
+     */
     public function destroy(string $id)
     {
         $client = Client::findOrFail($id);
@@ -111,6 +159,7 @@ class ClientController extends Controller
 
         $client->delete();
 
-        return redirect()->route('client.index')->with('success', 'Data client berhasil dihapus');
+        return redirect()->route('client.index')
+            ->with('success', 'Data client berhasil dihapus');
     }
 }

@@ -36,58 +36,68 @@
         <!--== End Preloader Content ==-->
 
         <!--== Start Header Wrapper ==-->
-        <header class="header-area header-default transparent sticky-header @if($title == 'contact') header-style-two @else transparent @endif sticky-header">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-12">
-                        <div class="header-align">
-                            <div class="header-logo-area">
-                                <a href="{{route('home.index')}}">
-                                    <img class="logo-main" src="assets/img/logo.png" alt="Logo" />
-                                    <img class="logo-light" src="assets/img/logo-light.png" alt="Logo" />
-                                </a>
-                            </div>
-                            <div class="header-navigation-area">
-                                <ul class="main-menu nav justify-content-center">
-                                    <li><a href="{{route('home.index')}}">Home</a></li>
-                                    <li class="has-submenu"><a href="{{route('services.index')}}">Services</a>
-                                        <!-- <ul class="submenu-nav">
-                                            <li><a href="services.html">Services</a></li>
-                                            <li><a href="service-details.html">Service Details</a></li>
-                                        </ul> -->
+        <header class="header-area header-default transparent sticky-header @if($title == 'contact') header-style-two @else transparent @endif">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12">
+                <div class="header-align">
+                    <div class="header-logo-area">
+                        <a href="{{route('home.index')}}">
+                            <img class="logo-main" src="assets/img/logo.png" alt="Logo" />
+                            <img class="logo-light" src="assets/img/logo-light.png" alt="Logo" />
+                        </a>
+                    </div>
+                    
+                    <div class="header-navigation-area">
+                        <ul class="main-menu nav justify-content-center">
+                            <li><a href="{{route('home.index')}}">Home</a></li>
+                            <li class="has-submenu">
+                                <a href="{{route('services.index')}}">Services</a>
+                            </li>
+                            <li><a href="{{route('about.index')}}">About</a></li>
+                            <li><a href="{{route('contact.index')}}">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="header-action-area">
+                        @if (auth('client')->check())
+                            <div class="widget-language">
+                                <span class="current">
+                                    {{ auth('client')->user()->nama_lengkap }}
+                                    <i class="icon icofont-simple-down"></i>
+                                </span>
+                                <ul>
+                                    <li>
+                                        <a href="{{ route('client.profile') }}">Profile</a>
                                     </li>
-                                    <li><a href="{{route('about.index')}}">About</a></li>
-                                    <li><a href="{{route('contact.index')}}">Contact</a></li>
-                                    <li class="has-submenu"><a href="">Blog</a>
-                                        <ul class="submenu-nav">
-                                            <li><a href="blog.html">Blog Grid</a></li>
-                                            <li><a href="blog-details.html">Blog Single</a></li>
-                                        </ul>
+                                    <li>
+                                        <form action="{{ route('client.logout') }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="btn btn-link p-0 m-0">Logout</button>
+                                        </form>
                                     </li>
                                 </ul>
                             </div>
-                            <div class="header-action-area">
-                                <div class="login-reg">
-                                    <a href="#/">log in</a><span>/</span><a href="#/">register</a> <i class="icon icofont-user-alt-3"></i>
-                                </div>
-                                <div class="widget-language">
-                                    <span class="current">Eng <i class="icon icofont-simple-down"></i></span>
-                                    <ul>
-                                        <li><a href="#">Ban</a></li>
-                                        <li><a href="#">Ger</a></li>
-                                    </ul>
-                                </div>
-                                <button class="btn-menu d-lg-none">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                </button>
+                        @else
+                            <div class="login-reg">
+                                <a href="{{ route('client.loginForm') }}">log in</a>
+                                <span>/</span>
+                                <a href="{{ route('client.register') }}">register</a>
+                                <i class="icon icofont-user-alt-3"></i>
                             </div>
-                        </div>
+                        @endif
+
+                        <button class="btn-menu d-lg-none">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
                     </div>
                 </div>
             </div>
-        </header>
+        </div>
+    </div>
+</header>
         <!--== End Header Wrapper ==-->
 
         <main class="main-content site-wrapper-reveal">

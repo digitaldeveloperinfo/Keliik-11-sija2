@@ -15,8 +15,11 @@
     <title>{{ $title }} - Kelinik 11 SIJA 2</title>
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('be/assets/images/favicon.png') }}" />
     <link href="{{ asset('be/assets/libs/flot/css/float-chart.css') }}" rel="stylesheet" />
+    <link href="{{ asset('be/assets/extra-libs/DataTables/datatables.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('be/assets/css/style.min.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.materialdesignicons.com/7.3.67/css/materialdesignicons.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -173,6 +176,10 @@
         </header>
 
         {{-- SIDEBAR --}}
+
+        
+
+
         <aside class="left-sidebar" data-sidebarbg="skin5">
             <div class="scroll-sidebar">
                 <nav class="sidebar-nav">
@@ -211,6 +218,24 @@
                             <a class="sidebar-link waves-effect waves-dark sidebar-link"
                                 href="{{ route('schedules.index') }}" aria-expanded="false">
                                 <i class="mdi mdi-calendar-clock"></i><span class="hide-menu">Schedules</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link"
+                                href="{{ route('distributor.index') }}" aria-expanded="false">
+                                <i class="mdi mdi-package-variant"></i><span class="hide-menu">Distributor</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link"
+                                href="{{ route('medicines.index') }}" aria-expanded="false">
+                                <i class="mdi mdi-package-variant"></i><span class="hide-menu">Medicines</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link waves-effect waves-dark sidebar-link"
+                                href="{{ route('purchasing.index') }}" aria-expanded="false">
+                                <i class="mdi mdi-cart-plus"></i><span class="hide-menu">Pembelian Obat</span>
                             </a>
                         </li>
                         <li class="sidebar-item">
@@ -279,8 +304,26 @@
                 @yield('Service')
             @elseif ($title == 'Schedules')
                 @yield('schedules')
+            @elseif ($title == 'Distributor')
+                @yield('distributor')
+            @elseif ($title == 'Data Obat')
+                @yield('medicines')
+            @elseif ($title == 'Edit Obat')
+                @yield('medicines')
+            @elseif ($title == 'Tambah Obat')
+                @yield('medicines')
+            @elseif ($title == 'Data Pembelian Obat')
+                @yield('purchasing')
+            @elseif ($title == 'Tambah Pembelian Obat')
+                @yield('purchasing')
+            @elseif ($title == 'Edit Pembelian Obat')
+                @yield('purchasing')
+            @elseif ($title == 'Detail Pembelian')
+                @yield('purchasing')
             @elseif ($title == 'Laporan Service Schedule')
                 @yield('Laporan Service Schedule')
+            @elseif ($title == 'Profile')
+                @yield('profile')
             @stack('scripts')
             @endif
 
@@ -306,7 +349,43 @@
     <script src="{{ asset('be/assets/libs/flot/jquery.flot.stack.js') }}"></script>
     <script src="{{ asset('be/assets/libs/flot/jquery.flot.crosshair.js') }}"></script>
     <script src="{{ asset('be/assets/libs/flot.tooltip/js/jquery.flot.tooltip.min.js') }}"></script>
+    <script src="{{ asset('be/assets/extra-libs/DataTables/datatables.min.js') }}"></script>
     <script src="{{ asset('be/assets/js/pages/chart/chart-page-init.js') }}"></script>
+
+    {{-- SweetAlert for Session Messages --}}
+    <script>
+        @if(session('success'))
+            Swal.fire({
+                title: 'Berhasil!',
+                text: "{{ session('success') }}",
+                icon: 'success',
+                confirmButtonText: 'OK'
+            });
+        @endif
+
+        @if(session('error'))
+            Swal.fire({
+                title: 'Gagal!',
+                text: "{{ session('error') }}",
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+        @endif
+
+        @if($errors->any())
+            let errorMsg = '<ul style="text-align:left;">';
+            @foreach($errors->all() as $error)
+                errorMsg += '<li>{{ $error }}</li>';
+            @endforeach
+            errorMsg += '</ul>';
+            Swal.fire({
+                title: 'Validasi Gagal!',
+                html: errorMsg,
+                icon: 'warning',
+                confirmButtonText: 'OK'
+            });
+        @endif
+    </script>
 </body>
 
 </html>
